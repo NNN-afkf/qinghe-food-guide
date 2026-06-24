@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>清和食事志 · 校内外美食普及与推荐</title>
+<meta name="description" content="清和大学校内外美食地图：食堂、校外餐厅、清真美食分类筛选，学生推荐 TOP5、避雷提醒、开放留言。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Long+Cang&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- ============================ 导航 ============================ -->
+<nav class="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="nav__logo">
+      <span class="nav__logo-mark">食</span>
+      <span>清和食事志</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#categories" class="nav__link" data-nav="categories">分类浏览</a></li>
+      <li><a href="#top5" class="nav__link" data-nav="top5">学生推荐 TOP5</a></li>
+      <li><a href="#stores" class="nav__link" data-nav="stores">店铺总览</a></li>
+      <li><a href="#warnings" class="nav__link" data-nav="warnings">避雷提醒</a></li>
+      <li><a href="#guestbook" class="nav__link" data-nav="guestbook">开放留言</a></li>
+    </ul>
+    <div class="nav__search">
+      <svg class="nav__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="searchInput" placeholder="搜店名、招牌菜..." aria-label="搜索">
+    </div>
+  </div>
+</nav>
+
+<!-- ============================ Hero ============================ -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__left">
+        <div class="hero__eyebrow">清和大学 · 学生自治美食指南 · 2026 春</div>
+        <h1 class="hero__title">
+          吃饭这件事<br>
+          不该<em>踩雷</em>
+        </h1>
+        <p class="hero__lede">
+          我们把散落在微信群、朋友圈、小红书的真实学生评价汇到一处——
+          校内食堂、校外餐厅、清真美食分类筛选，TOP5 推荐醒目可见，
+          避雷墙帮你避开外卖刺客。一处看完，少踩一半坑。
+        </p>
+        <div class="hero__actions">
+          <a href="#categories" class="btn btn--primary btn--lg">开始浏览店铺 →</a>
+          <a href="#guestbook" class="btn btn--ghost btn--lg">写下你的评价</a>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <div class="hero__stat-num" id="statStores">25+</div>
+            <div class="hero__stat-label">真实评价店铺</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">3</div>
+            <div class="hero__stat-label">分类筛选维度</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">5</div>
+            <div class="hero__stat-label">学生推荐 TOP</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">4</div>
+            <div class="hero__stat-label">避雷警示条目</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__visual-emoji">🍜</div>
+        <div class="hero__stamp">学生<br>自治<br>2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ 分类筛选 ============================ -->
+<section class="section section--paper" id="categories">
+  <div class="container">
+    <div class="section__head">
+      <div class="section__head-left">
+        <div class="section__eyebrow">01 · Categories</div>
+        <h2 class="section__title">按场景挑<em>吃饭</em></h2>
+        <p class="section__sub">三个主分类覆盖日常就餐全场景，下面口味标签可多选叠加筛选。</p>
+      </div>
+    </div>
+
+    <div class="categories" id="catTabs">
+      <!-- JS 渲染 -->
+    </div>
+
+    <div class="taste-bar" id="tasteBar">
+      <span class="taste-bar__label">口味筛选 · 可多选</span>
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TOP5 ============================ -->
+<section class="section section--cream" id="top5">
+  <div class="container">
+    <div class="section__head">
+      <div class="section__head-left">
+        <div class="section__eyebrow">02 · TOP 5 Pick</div>
+        <h2 class="section__title">学生推荐 <em>TOP 5</em></h2>
+        <p class="section__sub">综合评价、性价比、复购率三个维度，由 30+ 位同学投票汇总。</p>
+      </div>
+      <div style="font-family: var(--f-hand); color: var(--c-primary); font-size: 18px; transform: rotate(-2deg);">
+        ↓ 点击查看详情
+      </div>
+    </div>
+
+    <div class="top5-rail" id="top5Rail">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 店铺总览 ============================ -->
+<section class="section section--white" id="stores">
+  <div class="container">
+    <div class="section__head">
+      <div class="section__head-left">
+        <div class="section__eyebrow">03 · All Stores</div>
+        <h2 class="section__title">店铺<em>总览</em></h2>
+        <p class="section__sub" id="storeCount">当前显示全部 25 家店铺。</p>
+      </div>
+    </div>
+
+    <div class="store-grid" id="storeGrid">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 避雷墙 ============================ -->
+<section class="section section--paper" id="warnings">
+  <div class="container">
+    <div class="section__head">
+      <div class="section__head-left">
+        <div class="section__eyebrow" style="color: var(--c-tomato);">04 · Warning Wall</div>
+        <h2 class="section__title">避雷<em style="color: var(--c-tomato);">提醒</em></h2>
+        <p class="section__sub">同学们用真金白银换来的教训，下单/进店前请务必看一眼。</p>
+      </div>
+    </div>
+
+    <div class="warning-wall" id="warningWall">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 开放留言 ============================ -->
+<section class="section section--cream" id="guestbook">
+  <div class="container">
+    <div class="section__head">
+      <div class="section__head-left">
+        <div class="section__eyebrow">05 · Open Guestbook</div>
+        <h2 class="section__title">写下你的<em>真实评价</em></h2>
+        <p class="section__sub">这是静态网页的开放留言区，提交后保存在你本地浏览器，刷新仍在。把你的踩雷/惊喜分享给下一位同学。</p>
+      </div>
+    </div>
+
+    <div class="guestbook">
+      <form class="guestbook__form" id="msgForm">
+        <div class="guestbook__form-title">提交一条新评价</div>
+        <div class="guestbook__form-sub">字段越完整，对同学帮助越大。</div>
+
+        <div class="field">
+          <label for="msgUser">昵称</label>
+          <input type="text" id="msgUser" maxlength="20" placeholder="如：大三电气学长" required>
+        </div>
+
+        <div class="field">
+          <label for="msgStore">店铺名</label>
+          <input type="text" id="msgStore" maxlength="30" placeholder="如：西区第二食堂" required>
+        </div>
+
+        <div class="field">
+          <label for="msgCat">分类</label>
+          <select id="msgCat">
+            <option value="校内食堂">校内食堂</option>
+            <option value="校外餐厅">校外餐厅</option>
+            <option value="清真美食">清真美食</option>
+            <option value="外卖">外卖</option>
+            <option value="避雷">避雷吐槽</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="msgContent">评价内容</label>
+          <textarea id="msgContent" maxlength="300" placeholder="写下你的真实用餐体验..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--accent" style="width: 100%;">发布评价</button>
+      </form>
+
+      <div class="msg-list" id="msgList">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ Footer ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">清和食事志</div>
+        <p class="footer__brand-desc">
+          一份由清和大学学生自治维护的校园美食指南。
+          数据来自 30+ 位同学的真实就餐反馈，
+          2026 春季学期整理发布，持续更新中。
+        </p>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">项目信息</div>
+        <ul>
+          <li><strong>作品类型</strong>静态前端网页</li>
+          <li><strong>适配设备</strong>桌面端（1280+）</li>
+          <li><strong>更新版本</strong>v1.0 · 2026.06</li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">技术栈</div>
+        <ul>
+          <li><strong>前端</strong>原生 HTML5 / CSS3 / ES6</li>
+          <li><strong>数据</strong>本地 JSON 内联</li>
+          <li><strong>部署</strong>GitHub Pages</li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">团队分工</div>
+        <ul>
+          <li><strong>调研 & 文案</strong>组长 + 成员 A</li>
+          <li><strong>视觉 & 前端</strong>成员 B + C</li>
+          <li><strong>部署 & 文档</strong>成员 D</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 清和食事志 · 学生自治项目 · 仅供校内参考</span>
+      <span class="footer__ai-badge">⚡ AI 辅助 · 文案 / 视觉素材</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ 详情 Modal ============================ -->
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal__close" id="modalClose" aria-label="关闭">×</button>
+    <div class="modal__hero" id="modalHero">
+      <span class="modal__hero-emoji" id="modalEmoji">🍜</span>
+    </div>
+    <div class="modal__head">
+      <span class="modal__cat" id="modalCat">校内食堂</span>
+      <h2 class="modal__name" id="modalName">店铺名</h2>
+      <p class="modal__intro" id="modalIntro">简介</p>
+      <div class="modal__stats">
+        <div>
+          <div class="modal__stat-num modal__stat-num--gold" id="modalRating">4.5 ★</div>
+          <div class="modal__stat-label">综合评分</div>
+        </div>
+        <div>
+          <div class="modal__stat-num" id="modalPrice">¥15</div>
+          <div class="modal__stat-label">人均消费</div>
+        </div>
+        <div>
+          <div class="modal__stat-num" id="modalReviews">3</div>
+          <div class="modal__stat-label">学生评价</div>
+        </div>
+        <div>
+          <div class="modal__stat-num" id="modalDishes">2</div>
+          <div class="modal__stat-label">招牌菜品</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal__tabs">
+      <div class="modal__tab is-active" data-tab="dishes">招牌菜</div>
+      <div class="modal__tab" data-tab="reviews">学生评价</div>
+      <div class="modal__tab" data-tab="route">路线指引</div>
+    </div>
+    <div class="modal__body">
+      <div class="modal__panel is-active" data-panel="dishes" id="panelDishes"></div>
+      <div class="modal__panel" data-panel="reviews" id="panelReviews"></div>
+      <div class="modal__panel" data-panel="route" id="panelRoute"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/filter.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
